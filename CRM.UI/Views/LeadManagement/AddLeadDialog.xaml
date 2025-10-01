@@ -1,0 +1,191 @@
+﻿<Window x:Class="CRM.UI.Views.LeadManagement.AddLeadDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CRM.UI.Views.LeadManagement"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:viewModels="clr-namespace:CRM.UI.ViewModels.LeadManagement"
+        xmlns:toolKit="clr-namespace:System.Windows.Controls;assembly=PresentationFramework"
+        mc:Ignorable="d"
+        Title="Thêm khách hàng tiềm năng" Height="700" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Window.Resources>
+        <!-- Style cho required field labels -->
+        <Style x:Key="RequiredLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignBody2TextBlock}">
+            <Setter Property="Margin" Value="0,16,0,4"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+
+        <!-- Style cho form fields -->
+        <Style x:Key="FormFieldStyle" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Height" Value="48"/>
+        </Style>
+
+        <!-- Style cho ComboBox -->
+        <Style x:Key="FormComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignOutlinedComboBox}">
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Height" Value="48"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                Background="{DynamicResource MaterialDesignToolBarBackground}"
+                Padding="24,16">
+            <StackPanel>
+                <TextBlock Text="Thêm khách hàng tiềm năng"
+                           Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text="Nhập thông tin khách hàng mới"
+                           Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Hidden"
+                      Padding="24,16">
+            <StackPanel>
+                <!--  <TextBlock Text="Mã khách hàng *" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="CodeTextBox"
+                         materialDesign:HintAssist.Hint="Nhập mã khách hàng"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}"/> -->
+
+                <!-- Tên khách hàng -->
+                <TextBlock Text="Tên khách hàng *" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="NameTextBox"
+                         materialDesign:HintAssist.Hint="Nhập tên khách hàng"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Công ty -->
+                <TextBlock Text="Công ty" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="CompanyTextBox"
+                         materialDesign:HintAssist.Hint="Nhập tên công ty"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding Company, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Số điện thoại -->
+                <TextBlock Text="Số điện thoại" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="PhoneTextBox"
+                         materialDesign:HintAssist.Hint="Nhập số điện thoại"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Email -->
+                <TextBlock Text="Email" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="EmailTextBox"
+                         materialDesign:HintAssist.Hint="Nhập địa chỉ email"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Nhân sự phụ trách -->
+                <TextBlock Text="Nhân sự phụ trách *" Style="{StaticResource RequiredLabelStyle}"/>
+                <!-- <TextBox x:Name="EmployeeNameTextBox"
+                         materialDesign:HintAssist.Hint="Nhập tên nhân sự phụ trách"
+                         Style="{StaticResource FormFieldStyle}"
+                         Text="{Binding EmployeeId, UpdateSourceTrigger=PropertyChanged}"/> -->
+                <ComboBox IsEditable="True"
+                          Style="{StaticResource FormComboBoxStyle}"
+        TextSearch.TextPath="Name"
+        DisplayMemberPath="Name"
+        SelectedValuePath="Id"
+        ItemsSource="{Binding EmployeeSuggestions}"
+        SelectedValue="{Binding EmployeeId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        StaysOpenOnEdit="True"
+        IsTextSearchEnabled="False"
+        Text="{Binding EmployeeSearchKeyword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Địa chỉ -->
+                <TextBlock Text="Địa chỉ" Style="{StaticResource RequiredLabelStyle}"/>
+                <TextBox x:Name="AddressTextBox"
+                         materialDesign:HintAssist.Hint="Nhập địa chỉ"
+                         Style="{StaticResource FormFieldStyle}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Height="72"
+                         VerticalContentAlignment="Top"
+                         Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Mức độ tiềm năng -->
+                <TextBlock Text="Mức độ tiềm năng *" Style="{StaticResource RequiredLabelStyle}"/>
+                <ComboBox x:Name="PotentialLevelComboBox"
+                          materialDesign:HintAssist.Hint="Chọn mức độ tiềm năng"
+                          Style="{StaticResource FormComboBoxStyle}"
+                          ItemsSource="{Binding PotentialLevelOptions}"
+                          SelectedValue="{Binding PotentialLevelId}"
+                          SelectedValuePath="Id"
+                          DisplayMemberPath="Name"/>
+
+                <!-- Trạng thái -->
+                <TextBlock Text="Nguồn *" Style="{StaticResource RequiredLabelStyle}"/>
+                <ComboBox x:Name="StatusComboBox"
+                          materialDesign:HintAssist.Hint="Chọn nguồn"
+                          Style="{StaticResource FormComboBoxStyle}"
+                          ItemsSource="{Binding SourceOptions}"
+                          SelectedValue="{Binding SourceId}"
+                          SelectedValuePath="Id"
+                          DisplayMemberPath="Name"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" 
+                Background="{DynamicResource MaterialDesignCardBackground}"
+                BorderBrush="{DynamicResource MaterialDesignDivider}"
+                BorderThickness="0,1,0,0"
+                Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Validation message area -->
+                <TextBlock x:Name="ValidationMessageTextBlock"
+                           Grid.Column="0"
+                           Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                           Foreground="{DynamicResource MaterialDesignValidationErrorBrush}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Text="{Binding ValidationMessage}"/>
+
+                <!-- Cancel Button -->
+                <Button x:Name="CancelButton"
+                        Grid.Column="1"
+                        Content="Hủy"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Height="40"
+                        MinWidth="100"
+                        Margin="0,0,16,0"
+                        Command="{Binding CancelCommand}"/>
+
+                <!-- Save Button -->
+                <Button x:Name="SaveButton"
+                        Grid.Column="2"
+                        Content="Lưu"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Height="40"
+                        MinWidth="100"
+                        materialDesign:ButtonAssist.CornerRadius="4"
+                        Command="{Binding SaveCommand}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
